@@ -1,0 +1,49 @@
+# Photo Organizer configuration
+# Copy this file to config.yaml and edit the values below.
+# config.yaml is gitignored — your personal paths/IDs stay private.
+
+# ── Shared settings ───────────────────────────────────────────────
+
+# true = preview only, nothing is moved/copied/renamed
+dry_run: true
+
+# true = also process video files
+include_videos: true
+
+# Output verbosity:
+#   0 = silent  (only errors and final summary)
+#   1 = summary (one line per file)
+#   2 = verbose (full per-file details)
+#   3 = debug   (Drive script only: includes full EXIF dump per file)
+verbosity: 1
+
+# ── Local organizer (organize_takeout.py) ─────────────────────────
+
+local:
+  # Folder containing your exported photos (Google Takeout, iCloud export, ...).
+  # Subfolders are scanned recursively.
+  source_dir: "C:/Photos/Takeout"
+
+  # Where organized files go (YYYY/MM-MonthName/ structure is created inside)
+  dest_dir: "D:/Organized Photos"
+
+  # true = move files (delete from source). false = copy, originals stay.
+  move_files: false
+
+# ── Google Drive organizer (organize_drive_photos.py) ─────────────
+
+drive:
+  # Folder ID files are moved FROM. Empty = all of My Drive.
+  # Find IDs with: python list_folders.py
+  source_folder_id: ""
+
+  # Folder ID files are moved INTO. Takes priority over dest_folder_name.
+  dest_folder_id: ""
+
+  # Used only if dest_folder_id is empty: folder with this name is
+  # found or created at your Drive root.
+  dest_folder_name: "Organized Photos"
+
+  # Folder names to skip entirely, including all their subfolders.
+  # Case-sensitive. Example: ["Screenshots", "Memes"]
+  exclude_folder_names: []

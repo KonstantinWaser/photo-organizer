@@ -1,0 +1,10 @@
+# Core
+Pillow
+pillow-heif
+requests
+PyYAML
+
+# Google Drive scripts (organize_drive_photos.py, list_folders.py)
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
